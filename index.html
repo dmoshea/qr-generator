@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO/IEC 18004 Compliant QR Code Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Generate high-quality, static QR codes compliant with ISO/IEC 18004 standards.">
+    <!-- Load qrcode library from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>QR Generator</h1>
+            <p>ISO/IEC 18004 Compliant</p>
+        </header>
+
+        <div class="card glass">
+            <div class="input-section">
+                <form id="qr-form">
+                    <div class="form-group">
+                        <label for="data-input">Data URL or Text</label>
+                        <textarea id="data-input" placeholder="Enter text or URL here to generate..." required
+                            rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ec-level">Error Correction Level (ISO/IEC 18004)</label>
+                        <select id="ec-level">
+                            <option value="L">L (7% recovery) - Default</option>
+                            <option value="M">M (15% recovery)</option>
+                            <option value="Q">Q (25% recovery)</option>
+                            <option value="H">H (30% recovery)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scale-input">Image Scale (Size multiplier)</label>
+                        <select id="scale-input">
+                            <option value="4">Small</option>
+                            <option value="8" selected>Medium</option>
+                            <option value="16">Large</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="logo-input">Custom Logo (Optional)</label>
+                        <input type="file" id="logo-input" accept="image/png, image/jpeg, image/webp"
+                            class="file-input">
+                        <small class="help-text">Adding a logo will force Error Correction to H automatically.</small>
+                    </div>
+
+                    <button type="submit" id="generate-btn" class="btn-primary">
+                        <span class="btn-text">Generate QR Code</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="output-section">
+                <div id="qr-container" class="qr-container empty">
+                    <div class="placeholder-text">Your QR Code will appear here</div>
+                    <img id="qr-result" src="" alt="Generated QR Code" class="hidden">
+                </div>
+
+                <div class="actions hidden" id="action-buttons">
+                    <a id="download-btn" href="#" download="qrcode.png" class="btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download PNG
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Strictly adheres to finding patterns, timing sequences, and quiet zones defined in ISO/IEC 18004:2015.
+            </p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
